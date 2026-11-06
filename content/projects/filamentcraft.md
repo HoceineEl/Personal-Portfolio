@@ -43,7 +43,7 @@ It is a commercial plugin, sold and maintained by me, and it is the largest thin
 
 ### In Production
 
-FilamentCraft runs the storefronts on [Dukanos](/projects/dukanos), my commerce SaaS, and the academy websites on [Mediano](/projects/mediano).
+FilamentCraft runs the storefronts on [Dukanos](/projects/dukanos), my commerce SaaS.
 
 ### Live Demo
 

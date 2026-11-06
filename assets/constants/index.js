@@ -90,13 +90,6 @@ export const experiences = [
             "A commercial Shopify-style website builder for Filament 4 and 5, sold through its own Composer registry. 32 built-in sections, a no-code section builder and full RTL.",
     },
     {
-        title: "TALL stack developer",
-        company_name: "NewTags",
-        date: "2024 – now",
-        summary:
-            "Client platforms for companies in Saudi Arabia: Mediano, Mwshor, Adiaf, the Ala Khutah jobs portal and EisarApp, from first migration to production.",
-    },
-    {
         title: "Full stack web developer",
         company_name: "Devosoft",
         date: "2022 – 2023",
@@ -119,47 +112,6 @@ export const experiences = [
 ];
 
 export const projects = [
-    {
-        name: "Mediano",
-        tagline: "Sports academy management",
-        description:
-            "One platform, many sports academies, each with its own branding, subscription and data. Training sessions, attendance, events, tournaments and merchandise sales in one place, evolving continuously since 2024. Each academy builds its own website with FilamentCraft.",
-        year: 2024,
-        role: "Full stack",
-        platforms: "Web",
-        stack: ["Laravel", "Livewire", "Filament", "FilamentCraft", "Multi-tenant"],
-        cover: "calendar",
-        image: "/images/my_projects/mediano/cover.webp",
-        screenshot: true,
-        url: "/projects/mediano",
-        highlights: [
-            "A branded space per academy",
-            "3,400+ commits since mid-2024",
-            "Kept current up to Laravel 13 and Filament 5",
-        ],
-        featured: true,
-    },
-    {
-        name: "Ala Khutah",
-        tagline: "Saudi national project on the Hijra trail",
-        description:
-            "The recruitment and workforce platform behind Ala Khutah, a Saudi national experience that retraces the Prophet's Hijra over 470 km. It took more than 2 million visitors at launch and over 1 million registrations, shortlisted 100,000 candidates and hired 30,000 people. Built for a project backed by the Royal Commission for Makkah City and Holy Sites, the Saudi Tourism Authority and Sela.",
-        year: 2024,
-        role: "Full stack",
-        platforms: "Web",
-        stack: ["Laravel", "Filament", "Arabic UI"],
-        cover: "table",
-        image: "/images/my_projects/alakhutah/cover.webp",
-        screenshot: true,
-        url: "/projects/alakhutah",
-        demo: "https://jobs-app.alakhutah.com",
-        highlights: [
-            "2M+ visitors at launch, 1M+ registrations",
-            "100,000 shortlisted, 30,000 hired",
-            "Backed by the Royal Commission for Makkah City and Holy Sites",
-        ],
-        featured: true,
-    },
     {
         name: "Dukanos",
         tagline: "Store, till and WhatsApp orders for small shops",
@@ -242,24 +194,6 @@ export const projects = [
             "Stores for many vendors on one platform",
             "PayPal, Stripe, Aramex, DHL and FedEx",
             "Point of sale and a REST API",
-        ],
-        featured: true,
-    },
-    {
-        name: "Adiaf",
-        tagline: "Hajj operations platform",
-        description:
-            "Hajj operators in Saudi Arabia run the whole pilgrimage on it. Companies, centers, admins, attendants, guides and pilgrims each get their own panel, from registration and group assignment to the daily schedule.",
-        year: 2024,
-        role: "Full stack",
-        platforms: "Web",
-        stack: ["Laravel", "Filament", "Multi-panel", "RTL"],
-        cover: "panels",
-        url: "/projects/adiaf",
-        highlights: [
-            "Six role-based panels",
-            "Pilgrim registration to completion",
-            "Built for Ashraqat Company",
         ],
         featured: true,
     },
@@ -392,35 +326,6 @@ export const projects = [
             "Google Gemini image generation",
             "Installable as a PWA",
         ],
-        featured: true,
-    },
-    {
-        name: "EisarApp",
-        tagline: "Training and compliance platform",
-        description:
-            "Training workflows for enterprise teams, with progress tracking, certifications and compliance reporting per organisation.",
-        year: 2023,
-        role: "Full stack",
-        platforms: "Web",
-        stack: ["Laravel", "Livewire", "Filament", "Multi-tenant"],
-        cover: "chart",
-        image: "/images/my_projects/eisarapp/cover.webp",
-        screenshot: true,
-        url: "/projects/eisarapp",
-        demo: "https://eisarapp.sa?ref=portfolio",
-        featured: true,
-    },
-    {
-        name: "Mwshor",
-        tagline: "Project management for agencies",
-        description:
-            "Kanban boards, timelines and task management, with client panels so customers follow progress without a single status email.",
-        year: 2024,
-        role: "Full stack",
-        platforms: "Web",
-        stack: ["Laravel", "Livewire", "Filament", "Alpine.js"],
-        cover: "kanban",
-        url: "/projects/mwshor",
         featured: true,
     },
     {
@@ -582,11 +487,6 @@ export const openSource = [
         name: "filament-quick-action-dock",
         body: "A draggable floating dock of your most used actions on every Filament page.",
         url: "https://github.com/HoceineEl/filament-quick-action-dock",
-    },
-    {
-        name: "filament-modular-subscriptions",
-        body: "Modular subscriptions for Filament with pricing and usage calculation.",
-        url: "https://github.com/NewTags/filament-modular-subscriptions",
     },
     {
         name: "filament-usage-billing",

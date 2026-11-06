@@ -43,7 +43,7 @@ createdBy: "Hoceine EL IDRISSI"
 
 ### في بيئة الإنتاج
 
-يشغّل FilamentCraft واجهات المتاجر في [دكانوس](/ar/projects/dukanos)، منصتي للتجارة، ومواقع الأكاديميات في [ميديانو](/ar/projects/mediano).
+يشغّل FilamentCraft واجهات المتاجر في [دكانوس](/ar/projects/dukanos)، منصتي للتجارة.
 
 ### عرض حي
 
