@@ -36,7 +36,7 @@ npm run preview
 ├── composables/               # useTheme, useSiteSeo (usePageSeo, useJsonLd, personSchema), useFormatDate
 ├── pages/                     # index, blog/, projects/, tools/
 ├── server/routes/             # sitemap.xml, rss.xml, llms, _md/ (Markdown twins), all prerendered
-├── modules/static-site.ts     # prerenders _md routes, writes .output/nginx.conf (redirects from routeRules, Accept: text/markdown)
+├── modules/static-site.ts     # prerenders _md routes, prerenders every content page, writes .output/nginx.conf (routeRules redirects, uppercase-to-lowercase 301s, Accept: text/markdown, x-markdown-tokens, X-Robots-Tag)
 ├── middleware/                # lowercase URL redirect
 └── public/                    # images, og.png, favicon.svg, llms.txt
 ```

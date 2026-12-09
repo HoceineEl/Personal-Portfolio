@@ -1,7 +1,7 @@
 <script setup>
 const { t } = useI18n();
 const { profile } = useSiteData();
-const fields = reactive({ name: "", message: "" });
+const fields = reactive({ name: "", message: "", honey: "" });
 const copied = ref(false);
 const whatsappNumber = `+${profile.value.whatsapp.replace(/^(\d{3})(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, "$1 $2 $3 $4 $5 $6")}`;
 
@@ -14,7 +14,7 @@ const submit = () => {
   $fetch(`https://formsubmit.co/ajax/${profile.value.email}`, {
     method: "POST",
     headers: { Accept: "application/json" },
-    body: { name, message, _subject: `New project enquiry from ${name}`, _template: "table", _captcha: "false" },
+    body: { name, message, _honey: fields.honey, _subject: `New project enquiry from ${name}`, _template: "table", _captcha: "false" },
   }).catch(() => {});
 
   const text = t("contact.whatsappText", { name, message });
@@ -96,8 +96,9 @@ const copyEmail = async () => {
       >
         <label class="block">
           <span class="text-sm font-semibold">{{ t("contact.name") }}</span>
-          <input v-model="fields.name" name="name" type="text" autocomplete="name" required class="field mt-2" />
+          <input v-model="fields.name" name="name" type="text" autocomplete="name" required maxlength="120" class="field mt-2" />
         </label>
+        <input v-model="fields.honey" name="_honey" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <label class="mt-5 block">
           <span class="text-sm font-semibold">{{ t("contact.message") }}</span>
           <textarea
@@ -105,6 +106,7 @@ const copyEmail = async () => {
             name="message"
             rows="6"
             required
+            maxlength="5000"
             :placeholder="t('contact.placeholder')"
             class="field mt-2 resize-y"
           />
