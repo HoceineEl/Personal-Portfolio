@@ -11,10 +11,10 @@ const submit = () => {
   const name = fields.name.trim();
   const message = fields.message.trim();
 
-  $fetch(`https://formsubmit.co/ajax/${profile.value.email}`, {
+  $fetch("https://api.web3forms.com/submit", {
     method: "POST",
     headers: { Accept: "application/json" },
-    body: { name, message, _honey: fields.honey, _subject: `New project enquiry from ${name}`, _template: "table", _captcha: "false" },
+    body: { access_key: profile.value.contactFormKey, name, message, botcheck: fields.honey, subject: `New project enquiry from ${name}`, from_name: "hoceine.com" },
   }).catch(() => {});
 
   const text = t("contact.whatsappText", { name, message });
@@ -98,7 +98,7 @@ const copyEmail = async () => {
           <span class="text-sm font-semibold">{{ t("contact.name") }}</span>
           <input v-model="fields.name" name="name" type="text" autocomplete="name" required maxlength="120" class="field mt-2" />
         </label>
-        <input v-model="fields.honey" name="_honey" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <input v-model="fields.honey" name="botcheck" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <label class="mt-5 block">
           <span class="text-sm font-semibold">{{ t("contact.message") }}</span>
           <textarea

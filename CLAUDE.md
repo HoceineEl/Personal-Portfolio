@@ -43,7 +43,7 @@ npm run preview
 
 ## Hosting
 
-Fully static (`nuxt generate`), served by nginx with no Node process. Nothing may need a runtime server: the contact form posts to FormSubmit from the browser, redirects and `/` headers in `routeRules` become nginx rules in `.output/nginx.conf`, which the Forge site config includes.
+Fully static (`nuxt generate`), served by nginx with no Node process. Nothing may need a runtime server: the contact form posts to Web3Forms from the browser (public `profile.contactFormKey`), redirects and `/` headers in `routeRules` become nginx rules in `.output/nginx.conf`, which the Forge site config includes.
 
 ## Design System
 
