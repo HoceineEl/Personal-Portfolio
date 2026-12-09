@@ -11,7 +11,11 @@ const submit = () => {
   const name = fields.name.trim();
   const message = fields.message.trim();
 
-  $fetch("/api/contact", { method: "POST", body: { name, message } }).catch(() => {});
+  $fetch(`https://formsubmit.co/ajax/${profile.value.email}`, {
+    method: "POST",
+    headers: { Accept: "application/json" },
+    body: { name, message, _subject: `New project enquiry from ${name}`, _template: "table", _captcha: "false" },
+  }).catch(() => {});
 
   const text = t("contact.whatsappText", { name, message });
   window.open(`https://wa.me/${profile.value.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");

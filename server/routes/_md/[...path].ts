@@ -1,7 +1,5 @@
 export default defineEventHandler(async (event) => {
-  if (event.method !== 'GET' || !getHeader(event, 'accept')?.includes('text/markdown')) return
-
-  const path = event.path.split('?')[0].replace(/\/$/, '') || '/'
+  const path = `/${getRouterParam(event, 'path') ?? ''}`.replace(/(\/index)?\.md$/, '') || '/'
   const collection = path.startsWith('/blog/') ? 'blog' : path.startsWith('/ar/projects/') ? 'projects_ar' : path.startsWith('/projects/') ? 'projects' : null
 
   let markdown: string | undefined
@@ -11,12 +9,8 @@ export default defineEventHandler(async (event) => {
     const doc = await queryCollection(event, collection).path(path).select('title', 'rawbody').first()
     markdown = doc && `# ${doc.title}\n\n${doc.rawbody.replace(/^---[\s\S]*?---\s*/, '')}`
   }
-  if (!markdown) return
+  if (!markdown) throw createError({ statusCode: 404 })
 
-  setHeaders(event, {
-    'content-type': 'text/markdown; charset=utf-8',
-    'x-markdown-tokens': String(Math.ceil(markdown.length / 4)),
-    vary: 'Accept',
-  })
+  setHeader(event, 'content-type', 'text/markdown; charset=utf-8')
   return markdown
 })

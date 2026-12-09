@@ -18,7 +18,7 @@ Personal portfolio and blog for Hoceine El Idrissi, a Full Stack Web Developer s
 ```bash
 npm install
 npm run dev       # http://localhost:3000
-npm run build
+npm run generate  # production: static site in .output/public + .output/nginx.conf
 npm run preview
 ```
 
@@ -35,10 +35,15 @@ npm run preview
 │   └── Ui/                    # Icon, ReadingProgress
 ├── composables/               # useTheme, useSiteSeo (usePageSeo, useJsonLd, personSchema), useFormatDate
 ├── pages/                     # index, blog/, projects/, tools/
-├── server/routes/             # sitemap.xml, rss.xml
+├── server/routes/             # sitemap.xml, rss.xml, llms, _md/ (Markdown twins), all prerendered
+├── modules/static-site.ts     # prerenders _md routes, writes .output/nginx.conf (redirects from routeRules, Accept: text/markdown)
 ├── middleware/                # lowercase URL redirect
 └── public/                    # images, og.png, favicon.svg, llms.txt
 ```
+
+## Hosting
+
+Fully static (`nuxt generate`), served by nginx with no Node process. Nothing may need a runtime server: the contact form posts to FormSubmit from the browser, redirects and `/` headers in `routeRules` become nginx rules in `.output/nginx.conf`, which the Forge site config includes.
 
 ## Design System
 
