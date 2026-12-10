@@ -135,6 +135,8 @@ export default defineNuxtConfig({
     '/ar/projects/adiaf': { redirect: { to: '/ar/projects', statusCode: 301 } },
     '/projects/alakhutah': { redirect: { to: '/projects', statusCode: 301 } },
     '/ar/projects/alakhutah': { redirect: { to: '/ar/projects', statusCode: 301 } },
+    '/projects/crosslisty': { redirect: { to: '/projects/octoresell', statusCode: 301 } },
+    '/ar/projects/crosslisty': { redirect: { to: '/ar/projects/octoresell', statusCode: 301 } },
     '/blog/**': { robots: true },
     '/': {
       robots: true,

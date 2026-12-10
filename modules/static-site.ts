@@ -79,7 +79,7 @@ export default defineNuxtModule({
       nitro.hooks.hook('prerender:done', () => {
         const config = nginxConfig({
           routeRules: nitro.options.routeRules,
-          pages: [...pages].sort(),
+          pages: [...pages].filter((page) => !nitro.options.routeRules[page]?.redirect).sort(),
           markdownTokens,
           robots: nitro.options.runtimeConfig.public?.['nuxt-robots']?.robotsEnabledValue,
         })
